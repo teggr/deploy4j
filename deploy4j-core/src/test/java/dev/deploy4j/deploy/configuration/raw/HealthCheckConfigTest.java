@@ -210,6 +210,25 @@ class HealthCheckConfigTest {
         }
 
         @Test
+        @DisplayName("should keep base max attempts when other config omits it")
+        void shouldKeepBaseMaxAttemptsWhenOtherConfigOmitsIt() {
+            // Arrange
+            HealthCheckConfig base = new HealthCheckConfig(
+                null, null, 5, null, null, null, null
+            );
+            HealthCheckConfig other = new HealthCheckConfig(
+                null, null, null, 8080, null, null, null
+            );
+
+            // Act
+            HealthCheckConfig merged = base.deepMerge(other);
+
+            // Assert
+            assertThat(merged.maxAttempts()).isEqualTo(5);
+            assertThat(merged.port()).isEqualTo(8080);
+        }
+
+        @Test
         @DisplayName("should treat zero max attempts as not set in merge")
         void shouldTreatZeroMaxAttemptsAsNotSetInMerge() {
             // Arrange
