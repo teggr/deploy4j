@@ -72,9 +72,11 @@ public class Server extends Base {
             host.execute( docker.install() );
           } else {
             missing.add(host);
+            return;
           }
         }
 
+        ensureDockerAccess(deployContext, host);
         host.execute( server.ensureRunDirectory() );
 
       });
@@ -89,6 +91,35 @@ public class Server extends Base {
 
     });
 
+  }
+
+  private void ensureDockerAccess(DeployContext deployContext, SshHost host) {
+    if (host.execute(docker.running(), false)) {
+      return;
+    }
+
+    String instructions = "Docker daemon is not accessible to the SSH deployment user on " + host.hostName() +
+      ". Ensure Docker is running and check `docker version` as that user. " +
+      "If Docker socket permissions deny access, an administrator can run " +
+      "`sudo usermod -aG docker \"$(id -un)\"` as the deployment user, then start a fresh SSH connection, " +
+      "or enable `ssh.add_user_to_docker_group: true` and allow passwordless sudo for usermod. " +
+      "WARNING: Docker group membership grants root-equivalent privileges. " +
+      "Do not make the Docker socket world-writable.";
+
+    if (!deployContext.config().ssh().addUserToDockerGroup()) {
+      throw new RuntimeException(instructions);
+    }
+
+    log.warn("Adding the SSH deployment user on {} to the Docker group grants root-equivalent privileges.", host.hostName());
+    if (!host.execute(docker.addUserToGroup(), false)) {
+      throw new RuntimeException("Unable to configure Docker group membership (requires root or passwordless sudo). " + instructions);
+    }
+
+    // Supplementary groups are loaded at login, not when opening another SSH exec channel.
+    host.close();
+    if (!host.execute(docker.running(), false)) {
+      throw new RuntimeException("Docker daemon access still fails after refreshing the SSH connection. " + instructions);
+    }
   }
 
   public Cmd test() {
