@@ -137,7 +137,7 @@ You will need to change the repo name in the `pom.xml` to match your Docker Hub 
 ./mvnw clean verify
 
 # Deploy the docker image to Docker Hub
-./mvw deploy
+./mvnw deploy
 
 # or
 deploy4j setup --version 0.0.2-SNAPSHOT
