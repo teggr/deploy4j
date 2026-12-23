@@ -1,10 +1,21 @@
 package dev.deploy4j.deploy.configuration.raw;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 class SshConfigTest {
+
+    @Test
+    void shouldDeserializeDockerGroupOptIn() throws Exception {
+        ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
+
+        assertThat(mapper.readValue("add_user_to_docker_group: true", SshConfig.class).addUserToDockerGroup()).isTrue();
+        assertThat(mapper.readValue("add_user_to_docker_group: false", SshConfig.class).addUserToDockerGroup()).isFalse();
+        assertThat(mapper.readValue("{}", SshConfig.class).addUserToDockerGroup()).isNull();
+    }
 
     @Test
     void shouldCreateConfigWithAllFields() {

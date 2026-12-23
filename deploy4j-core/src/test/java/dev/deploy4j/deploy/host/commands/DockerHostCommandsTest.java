@@ -73,6 +73,16 @@ class DockerHostCommandsTest {
     }
 
     @Test
+    void shouldAddActualSshUserWithoutChangingSocketPermissions() {
+        String command = String.join(" ", dockerCommands.addUserToGroup().build());
+
+        assertThat(command)
+                .contains("sudo -n usermod -aG docker \"$(id -un)\"")
+                .contains("if [ \"$(id -u)\" -eq 0 ]; then usermod")
+                .doesNotContain("chmod", "0666", "SUDO_USER", "$USER");
+    }
+
+    @Test
     @DisplayName("install command should use curl or wget")
     void installCommandShouldUseCurlOrWget() {
         // Act

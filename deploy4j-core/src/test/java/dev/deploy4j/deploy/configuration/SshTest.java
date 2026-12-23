@@ -36,6 +36,7 @@ class SshTest {
     assertThat(ssh.keyPath()).isNull();
     assertThat(ssh.keyPassphrase()).isNull();
     assertThat(ssh.strictHostKeyChecking()).isTrue();
+    assertThat(ssh.addUserToDockerGroup()).isFalse();
   }
 
   @Test
@@ -55,7 +56,8 @@ class SshTest {
       keyPath,
       keyPassphrase,
       true,
-      knownHostsPath
+      knownHostsPath,
+      true
     );
 
     DeployConfig deployConfig = DeployConfigBuilder.minimal().ssh(sshConfig).build();
@@ -74,6 +76,8 @@ class SshTest {
     assertThat(ssh.keyPassphrase()).isEqualTo("passphrase");
     assertThat(ssh.strictHostKeyChecking()).isTrue();
     assertThat(ssh.knownHostsPath()).isEqualTo("/path/to/known_hosts");
+    assertThat(ssh.addUserToDockerGroup()).isTrue();
+    assertThat(ssh.resolve()).containsEntry("addUserToDockerGroup", true);
   }
 
   @Test
