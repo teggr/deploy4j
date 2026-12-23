@@ -76,7 +76,7 @@ public class HealthCheckConfig {
     return new HealthCheckConfig(
       other.cmd() != null ? other.cmd() : this.cmd(),
       other.interval() != null ? other.interval() : this.interval(),
-      other.maxAttempts() != 0 ? other.maxAttempts() : this.maxAttempts(),
+      other.maxAttempts() != null && other.maxAttempts() != 0 ? other.maxAttempts() : this.maxAttempts(),
       other.port() != null ? other.port() : this.port(),
       other.path() != null ? other.path() : this.path(),
       other.cord() != null ? other.cord() : this.cord(),

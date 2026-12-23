@@ -181,6 +181,26 @@ class HealthCheckTest {
     }
 
     @Test
+    @DisplayName("should merge port-only health check when max attempts is omitted")
+    void shouldMergePortOnlyHealthCheckWhenMaxAttemptsIsOmitted() {
+        // Arrange
+        HealthCheck base = new HealthCheck(
+            new HealthCheckConfig(null, null, null, null, null, null, null), "prod"
+        );
+        HealthCheck other = new HealthCheck(
+            new HealthCheckConfig(null, null, null, 8080, null, null, null), "stage"
+        );
+
+        // Act
+        HealthCheck merged = base.merge(other);
+
+        // Assert
+        assertThat(merged.maxAttempts()).isEqualTo(7);
+        assertThat(merged.setPortOrPath()).isTrue();
+        assertThat(merged.cmd()).isEqualTo("curl -f http://localhost:8080/actuator/health || exit 1");
+    }
+
+    @Test
     @DisplayName("should return true when port or path is set")
     void shouldReturnTrueWhenPortOrPathIsSet() {
         // Arrange
