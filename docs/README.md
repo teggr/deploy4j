@@ -20,11 +20,12 @@ Available: http://localhost:4000/
 
 ## Analytics
 
-The shared default layout loads PostHog on all pages. It sends data to the EU
-Cloud ingestion host (`https://eu.i.posthog.com`) and also loads during local
-previews.
-PostHog uses the `2026-05-30` defaults with person profiles limited to identified
-users, autocapture disabled, and session recording disabled.
+The shared default layout loads the self-hosted Homelab Analytics tracker on
+all pages, including local previews. Its public site ID identifies deploy4j
+separately from other sites. No build-time secret is needed.
+
+To roll back, revert the analytics changes and redeploy the documentation from
+the repository's main branch.
 
 # References
 
