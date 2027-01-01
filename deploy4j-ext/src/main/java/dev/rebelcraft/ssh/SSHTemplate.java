@@ -117,11 +117,13 @@ public class SSHTemplate {
   }
 
   public void close() {
-    if (session != null && session.isConnected()) {
-      try {
+    try {
+      if (session != null && session.isConnected()) {
         session.disconnect();
-      } catch (Exception e) {
       }
+    } catch (Exception e) {
+    } finally {
+      session = null;
     }
   }
 

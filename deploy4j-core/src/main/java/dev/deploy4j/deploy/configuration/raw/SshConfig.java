@@ -16,6 +16,7 @@ public class SshConfig {
   private final PlainValueOrSecretKey keyPassphrase;
   private final Boolean strictHostKeyChecking;
   private final PlainValueOrSecretKey knownHostsPath;
+  private final Boolean addUserToDockerGroup;
 
   @JsonCreator
   public SshConfig(
@@ -27,7 +28,8 @@ public class SshConfig {
     @JsonProperty("key_path") PlainValueOrSecretKey keyPath,
     @JsonProperty("key_passphrase") PlainValueOrSecretKey keyPassphrase,
     @JsonProperty("strict_host_key_checking") Boolean strictHostKeyChecking,
-    @JsonProperty("known_hosts_path") PlainValueOrSecretKey knownHostsPath
+    @JsonProperty("known_hosts_path") PlainValueOrSecretKey knownHostsPath,
+    @JsonProperty("add_user_to_docker_group") Boolean addUserToDockerGroup
   ) {
     this.user = user;
     this.port = port;
@@ -38,6 +40,14 @@ public class SshConfig {
     this.keyPassphrase = keyPassphrase;
     this.strictHostKeyChecking = strictHostKeyChecking;
     this.knownHostsPath = knownHostsPath;
+    this.addUserToDockerGroup = addUserToDockerGroup;
+  }
+
+  public SshConfig(PlainValueOrSecretKey user, Integer port, String proxy, String proxyCommand,
+                   String logLevel, PlainValueOrSecretKey keyPath, PlainValueOrSecretKey keyPassphrase,
+                   Boolean strictHostKeyChecking, PlainValueOrSecretKey knownHostsPath) {
+    this(user, port, proxy, proxyCommand, logLevel, keyPath, keyPassphrase,
+      strictHostKeyChecking, knownHostsPath, null);
   }
 
   public SshConfig() {
@@ -50,6 +60,7 @@ public class SshConfig {
     this.keyPassphrase = null;
     this.strictHostKeyChecking = null;
     this.knownHostsPath = null;
+    this.addUserToDockerGroup = null;
   }
 
   public PlainValueOrSecretKey user() {
@@ -86,6 +97,10 @@ public class SshConfig {
 
   public PlainValueOrSecretKey knownHostsPath() {
     return knownHostsPath;
+  }
+
+  public Boolean addUserToDockerGroup() {
+    return addUserToDockerGroup;
   }
 
 }

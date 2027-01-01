@@ -49,6 +49,10 @@ public class Ssh {
     return lookup( sshConfig().knownHostsPath() );
   }
 
+  public boolean addUserToDockerGroup() {
+    return Boolean.TRUE.equals(sshConfig().addUserToDockerGroup());
+  }
+
   public Map<String, String> options() {
     Map<String, String> options = new HashMap<String, String>();
     if (user() != null) {
@@ -103,6 +107,7 @@ public class Ssh {
     map.put("keyPassphrase", keyPassphrase());
     map.put("strictHostKeyChecking", strictHostKeyChecking());
     map.put("knownHostsPath", knownHostsPath());
+    map.put("addUserToDockerGroup", addUserToDockerGroup());
     map.put("options", options());
     return map;
   }

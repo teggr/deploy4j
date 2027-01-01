@@ -26,9 +26,14 @@ public class DockerHostCommands extends BaseHostCommands {
     return docker().v().description("installed");
   }
 
-  // Checks the Docker server version. Fails if Docker is not running.
+  // Checks the Docker server version as the SSH user. Fails if the daemon is inaccessible.
   public Cmd running() {
     return docker().version().description("running");
+  }
+
+  public Cmd addUserToGroup() {
+    return Cmd.cmd("if [ \"$(id -u)\" -eq 0 ]; then usermod -aG docker \"$(id -un)\"; " +
+      "else sudo -n usermod -aG docker \"$(id -un)\"; fi").description("add SSH user to docker group");
   }
 
   // Do we have superuser access to install Docker and start system services?
