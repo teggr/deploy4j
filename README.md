@@ -35,40 +35,45 @@ Requires Java 21.
 
 ## Agent Skill
 
-This repository ships a `deploy4j` agent skill at [`.github/skills/deploy4j`](.github/skills/deploy4j/SKILL.md)
-(canonical source: https://github.com/teggr/deploy4j/tree/main/.github/skills/deploy4j). It guides agents through
-installing, configuring and deploying with deploy4j, using the installed CLI help first.
-
-### Use in this repository (repository scope)
-
-Agents that read `.github/skills` (GitHub Copilot, VS Code) pick it up automatically when working in this repo.
-To use it in **another project**, copy the skill folder into that project:
-
-| Agent | Project skills path |
-|-------|---------------------|
-| GitHub Copilot CLI / VS Code / cloud agent | `.github/skills/deploy4j` |
-| Claude Code | `.claude/skills/deploy4j` |
-| OpenCode | `.opencode/skills/deploy4j` |
+This repository hosts a `deploy4j` agent skill for [`npx skills`](https://github.com/vercel-labs/skills) at
+[`skills/deploy4j`](skills/deploy4j/SKILL.md)
+(https://github.com/teggr/deploy4j/tree/main/skills/deploy4j). It guides agents through installing, configuring and
+deploying with deploy4j, using the installed CLI help first. Requires Node.js 22.20+.
 
 ```bash
-# run from the root of your project; change DEST for your agent (see table)
-DEST=.github/skills/deploy4j
-git clone --depth 1 --filter=blob:none --sparse https://github.com/teggr/deploy4j.git /tmp/deploy4j-skill
-git -C /tmp/deploy4j-skill sparse-checkout set .github/skills/deploy4j
-rm -rf "$DEST" && mkdir -p "$(dirname "$DEST")" && cp -R /tmp/deploy4j-skill/.github/skills/deploy4j "$DEST"
-rm -rf /tmp/deploy4j-skill
+# list the skills available in this repository
+npx skills add teggr/deploy4j --list
 ```
 
-### Install for your user (user scope)
+### Repository scope (current project)
 
-| Agent | User skills path |
-|-------|------------------|
-| GitHub Copilot CLI / VS Code | `~/.copilot/skills/deploy4j` |
-| Claude Code | `~/.claude/skills/deploy4j` |
-| OpenCode | `~/.config/opencode/skills/deploy4j` |
+Run from the root of your project. This is the default scope and installs into the agent's project skills directory:
 
-Use the same commands as above with an absolute `DEST`, e.g. `DEST=~/.copilot/skills/deploy4j`
-(run from any directory). Restart the agent session to load the skill. Re-run to update.
+```bash
+npx skills add teggr/deploy4j --skill deploy4j
+# or target specific agents
+npx skills add teggr/deploy4j --skill deploy4j -a claude-code -a github-copilot
+```
+
+### User scope (all projects)
+
+Add `-g` / `--global` to install into your home directory:
+
+```bash
+npx skills add teggr/deploy4j --skill deploy4j -g
+npx skills add teggr/deploy4j --skill deploy4j -g -a claude-code -a github-copilot
+```
+
+### Destinations
+
+| Agent (`-a`) | Repository scope | User scope |
+|--------------|------------------|------------|
+| `claude-code` | `.claude/skills/deploy4j` | `~/.claude/skills/deploy4j` |
+| `github-copilot`, `opencode`, `codex`, `cursor`, `gemini-cli` | `.agents/skills/deploy4j` | `~/.agents/skills/deploy4j` |
+
+By default the CLI symlinks each agent directory to one canonical copy; add `--copy` to copy files instead.
+See the [supported agents list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for all agents.
+Manage installs with `npx skills list`, `npx skills update` and `npx skills remove deploy4j`.
 
 ## Command Line
 
