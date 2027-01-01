@@ -33,6 +33,43 @@ See [deploy4j](https://deploy4j.dev/installation/) for further documentation.
 
 Requires Java 21.
 
+## Agent Skill
+
+This repository ships a `deploy4j` agent skill at [`.github/skills/deploy4j`](.github/skills/deploy4j/SKILL.md)
+(canonical source: https://github.com/teggr/deploy4j/tree/main/.github/skills/deploy4j). It guides agents through
+installing, configuring and deploying with deploy4j, using the installed CLI help first.
+
+### Use in this repository (repository scope)
+
+Agents that read `.github/skills` (GitHub Copilot, VS Code) pick it up automatically when working in this repo.
+To use it in **another project**, copy the skill folder into that project:
+
+| Agent | Project skills path |
+|-------|---------------------|
+| GitHub Copilot CLI / VS Code / cloud agent | `.github/skills/deploy4j` |
+| Claude Code | `.claude/skills/deploy4j` |
+| OpenCode | `.opencode/skills/deploy4j` |
+
+```bash
+# run from the root of your project; change DEST for your agent (see table)
+DEST=.github/skills/deploy4j
+git clone --depth 1 --filter=blob:none --sparse https://github.com/teggr/deploy4j.git /tmp/deploy4j-skill
+git -C /tmp/deploy4j-skill sparse-checkout set .github/skills/deploy4j
+rm -rf "$DEST" && mkdir -p "$(dirname "$DEST")" && cp -R /tmp/deploy4j-skill/.github/skills/deploy4j "$DEST"
+rm -rf /tmp/deploy4j-skill
+```
+
+### Install for your user (user scope)
+
+| Agent | User skills path |
+|-------|------------------|
+| GitHub Copilot CLI / VS Code | `~/.copilot/skills/deploy4j` |
+| Claude Code | `~/.claude/skills/deploy4j` |
+| OpenCode | `~/.config/opencode/skills/deploy4j` |
+
+Use the same commands as above with an absolute `DEST`, e.g. `DEST=~/.copilot/skills/deploy4j`
+(run from any directory). Restart the agent session to load the skill. Re-run to update.
+
 ## Command Line
 
 [View all commands](https://deploy4j.dev/commands/view-all-commands.html).
