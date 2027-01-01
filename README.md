@@ -33,6 +33,48 @@ See [deploy4j](https://deploy4j.dev/installation/) for further documentation.
 
 Requires Java 21.
 
+## Agent Skill
+
+This repository hosts a `deploy4j` agent skill for [`npx skills`](https://github.com/vercel-labs/skills) at
+[`skills/deploy4j`](skills/deploy4j/SKILL.md)
+(https://github.com/teggr/deploy4j/tree/main/skills/deploy4j). It guides agents through installing, configuring and
+deploying with deploy4j, using the installed CLI help first. Requires Node.js 22.20+.
+
+```bash
+# list the skills available in this repository
+npx skills add teggr/deploy4j --list
+```
+
+### Repository scope (current project)
+
+Run from the root of your project. This is the default scope and installs into the agent's project skills directory:
+
+```bash
+npx skills add teggr/deploy4j --skill deploy4j
+# or target specific agents
+npx skills add teggr/deploy4j --skill deploy4j -a claude-code -a github-copilot
+```
+
+### User scope (all projects)
+
+Add `-g` / `--global` to install into your home directory:
+
+```bash
+npx skills add teggr/deploy4j --skill deploy4j -g
+npx skills add teggr/deploy4j --skill deploy4j -g -a claude-code -a github-copilot
+```
+
+### Destinations
+
+| Agent (`-a`) | Repository scope | User scope |
+|--------------|------------------|------------|
+| `claude-code` | `.claude/skills/deploy4j` | `~/.claude/skills/deploy4j` |
+| `github-copilot`, `opencode`, `codex`, `cursor`, `gemini-cli` | `.agents/skills/deploy4j` | `~/.agents/skills/deploy4j` |
+
+By default the CLI symlinks each agent directory to one canonical copy; add `--copy` to copy files instead.
+See the [supported agents list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) for all agents.
+Manage installs with `npx skills list`, `npx skills update` and `npx skills remove deploy4j`.
+
 ## Command Line
 
 [View all commands](https://deploy4j.dev/commands/view-all-commands.html).
